@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Retro Duck Hunt</title>
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Duck%20Hunt%20%28Retro%20Edition%29%22%2C%22short_name%22%3A%22Duck%20Hunt%22%2C%22start_url%22%3A%22./duck_hunt.html%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23222222%22%2C%22theme_color%22%3A%22%23222222%22%2C%22orientation%22%3A%22portrait%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage/png%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAACdUlEQVR4nO3dsU3DUBRAUYIiMQJUpknHCtQMQMkOFCAQMyBKdmAIalZgCEagoyeAUG6IbXROmUjxL66e9ZMvZzEMqz3Y1P7YC2DeBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIZDn2Aubn8vRgxKs/vryPePV1JhCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBETit7AduX9%2B%2B%2B6tu7PDXa5ku0wgEgGRCIhEQCQCIrELm7Sb69e1Vzb5nOPz1RZW8xUTiERAJG5hOzLrbwt/YAKRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASBbD8Fdn1X5j3OcNzpFnJPKvCIhEQCQCIhEQiUP1OzK13dO2mEAkAiIREImASAREMrld2O3T5%2BdRTM3DxcnYS5gQE4hEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiGRyJxKd95sXE4hEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiGTk/wtj7kwgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEiWw9XR2GtgxkwgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIvkABYMWv3dfcGcAAAAASUVORK5CYII%3D%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image/png%22%7D%2C%7B%22src%22%3A%22data%3Aimage/png%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAIAAAB7GkOtAAAHuUlEQVR4nO3dsU0bARiG4Tg6iRFIdTTuWIGaAVKyAwURETNElOyQIVKzAkNkBLqsgC2TX%2Bf3eXpbX/fqt%2BS73bruvwDQ83V6AAAzBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKKW6QGwJfc3F9MTzs3L6/v0hC4XAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAEDUMj0AON6vP39P9VVPt5en%2Biq2wgUAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABDlfQDAyTz%2BeDv8I58x5HhX3/fTE/4fFwBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARPkjGGzY0%2B3l9AQ2zAUAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFHL9IBzc39zMT0B4EN267qf3nBWBAAO8vL6Pj2hy09AAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRXggD2%2BZ5%2BhzNBQAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUR4HPezn77fpCRzm%2Be56egKchgsAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAopbpAXXPd9fTE4AoFwBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAEDUbl330xsAGOACAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAICoZX34Nr0BgAEuAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAICof0yLGfE/X9hlAAAAAElFTkSuQmCC%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image/png%22%7D%5D%7D">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAACdUlEQVR4nO3dsU3DUBRAUYIiMQJUpknHCtQMQMkOFCAQMyBKdmAIalZgCEagoyeAUG6IbXROmUjxL66e9ZMvZzEMqz3Y1P7YC2DeBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIZDn2Aubn8vRgxKs/vryPePV1JhCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBETit7AduX9+++6tu7PDXa5ku0wgEgGRCIhEQCQCIrELm7Sb69e1Vzb5nOPz1RZW8xUTiERAJG5hOzLrbwt/YAKRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASBbD8Fdn1X5j3OcNzpFnJPKvCIhEQCQCIhEQiUP1OzK13dO2mEAkAiIREImASAREMrld2O3T5+dRTM3DxcnYS5gQE4hEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiGRyJxKd95sXE4hEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiGTk/wtj7kwgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEiWw9XR2GtgxkwgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIvkABYMWv3dfcGcAAAAASUVORK5CYII=">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Duck Hunt">
+<meta name="theme-color" content="#222222">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAACdUlEQVR4nO3dsU3DUBRAUYIiMQJUpknHCtQMQMkOFCAQMyBKdmAIalZgCEagoyeAUG6IbXROmUjxL66e9ZMvZzEMqz3Y1P7YC2DeBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIZDn2Aubn8vRgxKs/vryPePV1JhCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBETit7AduX9+++6tu7PDXa5ku0wgEgGRCIhEQCQCIrELm7Sb69e1Vzb5nOPz1RZW8xUTiERAJG5hOzLrbwt/YAKRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASBbD8Fdn1X5j3OcNzpFnJPKvCIhEQCQCIhEQiUP1OzK13dO2mEAkAiIREImASAREMrld2O3T5+dRTM3DxcnYS5gQE4hEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiGRyJxKd95sXE4hEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiGTk/wtj7kwgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEiWw9XR2GtgxkwgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIvkABYMWv3dfcGcAAAAASUVORK5CYII=">
+
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    background: #222;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    touch-action: none;
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: 'Courier New', monospace;
+    color: #fff;
+    padding-top: 14px;
+    padding-bottom: 20px;
+    min-height: 100vh;
+  }
+  h1 {
+    margin: 4px 0;
+    font-size: 20px;
+    letter-spacing: 2px;
+    text-align: center;
+    padding: 0 10px;
+  }
+  #wrap {
+    width: 100%;
+    max-width: 640px;
+    padding: 0 10px;
+  }
+  canvas {
+    background: #7ec0ee;
+    border: 4px solid #444;
+    image-rendering: pixelated;
+    cursor: crosshair;
+    display: block;
+    width: 100%;
+    height: auto;
+    touch-action: none;
+    user-select: none;
+  }
+  #hud {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 640px;
+    margin-top: 8px;
+    font-size: 14px;
+    padding: 0 10px;
+  }
+  #msg {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #ffcc00;
+    text-align: center;
+    padding: 0 10px;
+    min-height: 18px;
+  }
+  #startBtn {
+    margin-top: 12px;
+    font-family: 'Courier New', monospace;
+    font-size: 16px;
+    background: #ffcc00;
+    color: #222;
+    border: 3px solid #000;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-weight: bold;
+    letter-spacing: 1px;
+  }
+  #startBtn:active {
+    background: #e0b800;
+  }
+  @media (max-width: 480px) {
+    h1 { font-size: 16px; }
+    #hud { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<h1>DUCK HUNT (retro edition)</h1>
+<div id="hud">
+  <span>SCORE: <span id="scoreVal">0</span></span>
+  <span>BULLETS: <span id="bulletsVal">3</span></span>
+  <span>ROUND: <span id="roundVal">1</span></span>
+</div>
+<div id="wrap">
+  <canvas id="game" width="640" height="480"></canvas>
+</div>
+<button id="startBtnEl">TAP / PRESS SPACE TO START</button>
+<div id="msg">Tap (or click) directly on a duck to shoot it!</div>
+
+<script>
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+const startBtn = document.getElementById('startBtnEl');
+
+let score = 0;
+let bullets = 3;
+let round = 1;
+let ducks = [];
+let gameState = 'ready'; // ready, playing, roundover, dogshow
+let roundTimer = 0;
+const ROUND_LENGTH = 1200; // frames (~20 seconds at 60fps) — more time before round ends
+
+const scoreEl = document.getElementById('scoreVal');
+const bulletsEl = document.getElementById('bulletsVal');
+const roundEl = document.getElementById('roundVal');
+const msgEl = document.getElementById('msg');
+
+function rand(min, max) {
+  return Math.random() * (max - min) + min;
+}
+
+// ---------- DOG ----------
+const dog = {
+  state: 'hidden', // hidden, sniff, jump, laugh, point
+  x: 320,
+  y: 480,
+  timer: 0,
+  frame: 0
+};
+
+function startDogJump() {
+  dog.state = 'jump';
+  dog.timer = 0;
+  dog.x = rand(200, 440);
+}
+
+function startDogLaugh() {
+  dog.state = 'laugh';
+  dog.timer = 0;
+  dog.x = rand(200, 440);
+}
+
+function updateDog() {
+  dog.timer++;
+  dog.frame = Math.floor(dog.timer / 8) % 2;
+
+  if (dog.state === 'jump') {
+    if (dog.timer > 90) {
+      dog.state = 'hidden';
+    }
+  } else if (dog.state === 'laugh') {
+    if (dog.timer > 90) {
+      dog.state = 'hidden';
+    }
+  }
+}
+
+function drawDog() {
+  if (dog.state === 'hidden') return;
+
+  ctx.save();
+  ctx.translate(dog.x, 470);
+
+  if (dog.state === 'jump') {
+    // rising and falling arc, holding a duck up triumphantly
+    const t = Math.min(dog.timer / 90, 1);
+    const height = Math.sin(t * Math.PI) * 90;
+    ctx.translate(0, -height);
+
+    // body
+    ctx.fillStyle = '#c98a4b';
+    ctx.fillRect(-16, -20, 32, 22);
+    // head
+    ctx.fillRect(-10, -34, 20, 16);
+    // ear
+    ctx.fillStyle = '#8a5a2b';
+    ctx.fillRect(6, -34, 6, 10);
+    // eye
+    ctx.fillStyle = '#000';
+    ctx.fillRect(2, -28, 3, 3);
+    // nose
+    ctx.fillRect(-10, -24, 4, 3);
+    // paw up holding duck
+    ctx.fillStyle = '#c98a4b';
+    ctx.fillRect(10, -40, 6, 20);
+    // duck in paw
+    ctx.fillStyle = '#8b5a2b';
+    ctx.fillRect(8, -50, 16, 10);
+    ctx.fillStyle = '#ffcc00';
+    ctx.fillRect(22, -46, 5, 3);
+    // tail wag
+    ctx.fillStyle = '#c98a4b';
+    ctx.fillRect(-22, -14, 8, 5);
+  } else if (dog.state === 'laugh') {
+    // classic mocking laugh: bounces up and down, paws over mouth
+    const bounce = Math.abs(Math.sin(dog.timer * 0.3)) * 10;
+    ctx.translate(0, -bounce);
+
+    ctx.fillStyle = '#c98a4b';
+    ctx.fillRect(-16, -20, 32, 22);
+    ctx.fillRect(-10, -34, 20, 16);
+    ctx.fillStyle = '#8a5a2b';
+    ctx.fillRect(6, -34, 6, 10);
+    // paws covering face (laughing)
+    ctx.fillStyle = '#c98a4b';
+    ctx.fillRect(-14, -30, 8, 10);
+    ctx.fillRect(6, -30, 8, 10);
+    // closed happy eyes
+    ctx.strokeStyle = '#000';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(-6, -27);
+    ctx.lineTo(-2, -25);
+    ctx.moveTo(0, -27);
+    ctx.lineTo(4, -25);
+    ctx.stroke();
+  }
+
+  ctx.restore();
+}
+
+// ---------- DUCK ----------
+class Duck {
+  constructor() {
+    this.x = rand(30, 610);
+    this.y = 400;
+    this.w = 34;
+    this.h = 24;
+    this.vx = rand(-2, 2) || 1.5;
+    this.vy = -rand(1.5, 3);
+    this.alive = true;
+    this.dead = false; // hit, falling
+    this.fallVy = 0;
+    this.color = ['#8b5a2b', '#5a5a5a', '#3c6e47'][Math.floor(rand(0,3))];
+    this.flapTimer = 0;
+    this.flapUp = true;
+    this.escaped = false;
+  }
+
+  update() {
+    if (this.dead) {
+      this.fallVy += 0.4;
+      this.y += this.fallVy;
+      return;
+    }
+    this.x += this.vx;
+    this.y += this.vy;
+
+    if (this.x < 20 || this.x > 620) this.vx *= -1;
+    if (this.y < 40) this.vy = Math.abs(this.vy) * 0.4;
+    if (this.y > 420) this.vy = -Math.abs(this.vy);
+
+    this.flapTimer++;
+    if (this.flapTimer > 10) {
+      this.flapUp = !this.flapUp;
+      this.flapTimer = 0;
+    }
+
+    this.vy -= 0.0006;
+  }
+
+  draw() {
+    ctx.save();
+    ctx.translate(this.x, this.y);
+    if (this.vx < 0) ctx.scale(-1, 1);
+
+    ctx.fillStyle = this.dead ? '#333' : this.color;
+    ctx.fillRect(-14, -6, 24, 14);
+
+    ctx.fillRect(6, -12, 10, 10);
+
+    ctx.fillStyle = '#ffcc00';
+    ctx.fillRect(14, -8, 6, 4);
+
+    ctx.fillStyle = this.dead ? '#222' : '#000000aa';
+    if (this.dead) {
+      ctx.fillRect(-10, 2, 16, 3);
+    } else if (this.flapUp) {
+      ctx.fillRect(-10, -10, 16, 5);
+    } else {
+      ctx.fillRect(-10, 2, 16, 5);
+    }
+
+    ctx.restore();
+  }
+
+  hitTest(mx, my) {
+    // generous hitbox — extends beyond the visible sprite so touch/mouse
+    // shots feel fair and reliable even against a moving target
+    const pad = 16;
+    return (
+      mx > this.x - 14 - pad && mx < this.x + 16 + pad &&
+      my > this.y - 12 - pad && my < this.y + 8 + pad
+    );
+  }
+}
+
+function spawnRound() {
+  ducks = [];
+  const count = Math.min(2 + Math.floor(round / 2), 5);
+  for (let i = 0; i < count; i++) {
+    setTimeout(() => {
+      if (gameState === 'playing') ducks.push(new Duck());
+    }, i * 600);
+  }
+  bullets = 3;
+  bulletsEl.textContent = bullets;
+  roundTimer = 0;
+  gameState = 'playing';
+  msgEl.textContent = 'Tap a duck to shoot!';
+  startBtn.style.display = 'none';
+}
+
+function drawBackground() {
+  ctx.fillStyle = '#7ec0ee';
+  ctx.fillRect(0, 0, 640, 480);
+
+  ctx.fillStyle = '#ffffffcc';
+  ctx.fillRect(60, 60, 50, 14);
+  ctx.fillRect(80, 48, 40, 14);
+  ctx.fillRect(400, 100, 60, 14);
+  ctx.fillRect(420, 88, 40, 14);
+
+  ctx.fillStyle = '#3c8f3c';
+  ctx.fillRect(0, 430, 640, 50);
+  ctx.fillStyle = '#2e6e2e';
+  for (let i = 0; i < 640; i += 16) {
+    ctx.fillRect(i, 430, 8, 6);
+  }
+
+  ctx.fillStyle = '#2e6e2e';
+  ctx.fillRect(0, 410, 640, 24);
+}
+
+function drawCrosshair(x, y) {
+  ctx.strokeStyle = '#ff0000';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(x - 10, y);
+  ctx.lineTo(x + 10, y);
+  ctx.moveTo(x, y - 10);
+  ctx.lineTo(x, y + 10);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(x, y, 12, 0, Math.PI * 2);
+  ctx.stroke();
+}
+
+let mouseX = 320, mouseY = 240;
+let showCrosshair = false;
+
+// convert a client-coordinate event to canvas-internal coordinates,
+// accounting for the canvas being scaled down (responsive width) on phones
+function getCanvasCoords(clientX, clientY) {
+  const rect = canvas.getBoundingClientRect();
+  const scaleX = canvas.width / rect.width;
+  const scaleY = canvas.height / rect.height;
+  return {
+    x: (clientX - rect.left) * scaleX,
+    y: (clientY - rect.top) * scaleY
+  };
+}
+
+let hitFlashes = []; // brief visual burst wherever a shot lands, hit or miss
+
+function handleShot(x, y) {
+  if (gameState !== 'playing') return;
+  if (bullets <= 0) return;
+
+  bullets--;
+  bulletsEl.textContent = bullets;
+
+  let hit = false;
+  for (const duck of ducks) {
+    if (duck.alive && !duck.dead && duck.hitTest(x, y)) {
+      duck.dead = true;
+      duck.fallVy = 0;
+      score += 100;
+      scoreEl.textContent = score;
+      hit = true;
+      startDogJump();
+      break;
+    }
+  }
+
+  hitFlashes.push({ x, y, hit, timer: 0 });
+
+  if (!hit) {
+    msgEl.textContent = 'Miss!';
+    setTimeout(() => {
+      if (gameState === 'playing') msgEl.textContent = 'Tap a duck to shoot!';
+    }, 500);
+  } else {
+    msgEl.textContent = 'Hit!';
+    setTimeout(() => {
+      if (gameState === 'playing') msgEl.textContent = 'Tap a duck to shoot!';
+    }, 500);
+  }
+}
+
+// mouse controls
+canvas.addEventListener('mousemove', (e) => {
+  const c = getCanvasCoords(e.clientX, e.clientY);
+  mouseX = c.x;
+  mouseY = c.y;
+  showCrosshair = true;
+});
+
+canvas.addEventListener('click', (e) => {
+  const c = getCanvasCoords(e.clientX, e.clientY);
+  handleShot(c.x, c.y);
+});
+
+// touch controls (phones/tablets) — single tap fires instantly,
+// since ducks move and a double-tap window lets them drift away
+// from where you aimed, causing missed shots
+canvas.addEventListener('touchstart', (e) => {
+  e.preventDefault();
+  const touch = e.changedTouches[0];
+  const c = getCanvasCoords(touch.clientX, touch.clientY);
+  mouseX = c.x;
+  mouseY = c.y;
+  showCrosshair = true;
+  handleShot(c.x, c.y);
+}, { passive: false });
+
+function beginNextRound() {
+  if (gameState === 'ready' || gameState === 'roundover') {
+    round = gameState === 'roundover' ? round + 1 : round;
+    roundEl.textContent = round;
+    spawnRound();
+  }
+}
+
+startBtn.addEventListener('click', beginNextRound);
+startBtn.addEventListener('touchstart', (e) => {
+  e.preventDefault();
+  beginNextRound();
+}, { passive: false });
+
+document.addEventListener('keydown', (e) => {
+  if (e.code === 'Space') {
+    e.preventDefault();
+    beginNextRound();
+  }
+});
+
+function checkRoundEnd() {
+  roundTimer++;
+  const allGone = ducks.length > 0 && ducks.every(d => (d.dead && d.y > 500) || (!d.dead && d.escaped));
+  const outOfAmmo = bullets <= 0 && ducks.every(d => d.dead || d.escaped);
+  const timeUp = roundTimer > ROUND_LENGTH;
+
+  if (ducks.length > 0 && (allGone || outOfAmmo || timeUp)) {
+    gameState = 'roundover';
+    const anyEscaped = ducks.some(d => d.escaped && !d.dead);
+    if (anyEscaped) startDogLaugh();
+    msgEl.textContent = `Round ${round} complete! Score: ${score}. Tap/Space for next round.`;
+    startBtn.style.display = 'block';
+    startBtn.textContent = 'NEXT ROUND';
+  }
+}
+
+function update() {
+  updateDog();
+  if (gameState === 'playing') {
+    for (const duck of ducks) {
+      duck.update();
+      if (!duck.dead && duck.y < 20 && !duck.escaped) {
+        duck.escaped = true;
+      }
+    }
+    checkRoundEnd();
+  }
+  for (const f of hitFlashes) f.timer++;
+  hitFlashes = hitFlashes.filter(f => f.timer < 18);
+}
+
+function drawHitFlashes() {
+  for (const f of hitFlashes) {
+    const t = f.timer / 18;
+    const radius = 6 + t * 18;
+    ctx.globalAlpha = 1 - t;
+    if (f.hit) {
+      ctx.strokeStyle = '#00ff00';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, radius, 0, Math.PI * 2);
+      ctx.stroke();
+    } else {
+      ctx.strokeStyle = '#ff3333';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(f.x - radius, f.y - radius);
+      ctx.lineTo(f.x + radius, f.y + radius);
+      ctx.moveTo(f.x + radius, f.y - radius);
+      ctx.lineTo(f.x - radius, f.y + radius);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+}
+
+function draw() {
+  drawBackground();
+
+  for (const duck of ducks) {
+    if (duck.escaped) continue;
+    if (duck.dead && duck.y > 460) continue;
+    duck.draw();
+  }
+
+  drawDog();
+  drawHitFlashes();
+
+  if (gameState === 'playing' && showCrosshair) {
+    drawCrosshair(mouseX, mouseY);
+  }
+
+  if (gameState === 'ready') {
+    ctx.fillStyle = '#000000aa';
+    ctx.fillRect(100, 200, 440, 80);
+    ctx.fillStyle = '#fff';
+    ctx.font = '20px Courier New';
+    ctx.textAlign = 'center';
+    ctx.fillText('Tap START to begin', 320, 245);
+  }
+}
+
+function loop() {
+  update();
+  draw();
+  requestAnimationFrame(loop);
+}
+
+loop();
+</script>
+</body>
+</html>
